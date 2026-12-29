@@ -1,0 +1,31 @@
+# پیکربندی استقرار ورکر مستر پلنر (نسخهٔ ۲) — فقط پس از تأیید مالک
+name = "mesterplanner-ai-v2"
+GEMINI_MODEL = "gemini-flash-latest"
+compatibility_date = "2025-01-01"
+
+[vars]
+AI_ENABLED = "true"            # کلید قطع اضطراری: "false" یعنی هیچ درخواستی به Gemini نمی‌رود
+GEMINI_MODEL = "PUT-YOUR-MODEL-ID-HERE"   # مدل دقیقی که انتخاب کرده‌اید
+ALLOWED_ORIGINS = "https://ehssnrouhani.github.io"
+MAX_OUT = "400"
+PROVIDER_TIMEOUT_MS = "15000"
+DAILY_GLOBAL = "100"           # سقف کل روزانه (UTC)
+DAILY_PER_IP = "12"            # سقف روزانهٔ هر IP
+
+# GEMINI_API_KEY هرگز اینجا نوشته نمی‌شود. با این دستور وارد می‌شود:
+#   npx wrangler secret put GEMINI_API_KEY
+
+[[ratelimits]]
+name = "RL_MIN"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[durable_objects.bindings]]
+name = "DAILY_CAP"
+class_name = "DailyCap"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DailyCap"]
